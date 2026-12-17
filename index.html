@@ -91,6 +91,9 @@ main{max-width:980px;margin:0 auto;padding:0 0 64px}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 #mbar{display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#120a1c}
 #mbar button{border:1px solid #ffffff26;background:var(--bg2);border-radius:10px;min-height:44px;padding:0 14px}
+#mbar button[hidden]{display:none}
+#mz{font-size:18px;padding:0 12px!important}
+#mz.paused{background:var(--am);color:#2a1700;border-color:var(--am);font-weight:600}
 #mbar button.hot{background:var(--cy);color:#06222e;border-color:var(--cy);font-weight:600}
 #cap>div.say,.tx>div.say{box-shadow:0 0 0 2px var(--cy),0 0 18px #45e3ee55}
 .tx>div.say{border-radius:8px;background:#45e3ee14}
@@ -106,6 +109,7 @@ main{max-width:980px;margin:0 auto;padding:0 0 64px}
 <button id="mp" aria-label="Anterior">◀</button>
 <span id="mlab"></span>
 <button id="ms" aria-label="Sonido">🔊</button>
+<button id="mz" aria-label="Pausar" hidden>⏸</button>
 <button id="ma">Auto</button>
 <button id="mn" class="hot" aria-label="Siguiente">▶</button>
 </div>
@@ -194,16 +198,16 @@ MB.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
 addEventListener("hashchange",()=>setMode(location.hash.slice(1)));
 
 const prog=document.getElementById("prog");
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=+e.target.dataset.i;st.set("tn-pos",cur);prog.style.width=((cur+1)/V.length*100)+"%"}})},{rootMargin:"-45% 0px -45% 0px"});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=+e.target.dataset.i;st.set("tn-pos",cur);st.set("tn-step",0);prog.style.width=((cur+1)/V.length*100)+"%"}})},{rootMargin:"-45% 0px -45% 0px"});
 R.querySelectorAll(".vn").forEach(a=>io.observe(a));
 
 const MO=document.getElementById("mo"),MI=document.getElementById("mimg"),CAP=document.getElementById("cap"),ML=document.getElementById("mlab"),MA=document.getElementById("ma");
-function openMo(){resetLb();MO.classList.add("on");document.body.style.overflow="hidden";go(cur,0)}
+function openMo(){resetLb();MO.classList.add("on");document.body.style.overflow="hidden";const ss=+st.get("tn-step")||0;go(cur,Math.min(ss,V[cur][4].length))}
 function closeMo(keep){MO.classList.remove("on");document.body.style.overflow="";stopAuto();if(!keep)setMode(R.className||"libro");document.getElementById("v"+V[cur][1]).scrollIntoView()}
 function go(i,s){
  if(i<0)return;
  if(i>=V.length){CAP.innerHTML=`<div class="n">FIN DEL EPISODIO 1 — Continuará en el Episodio 2: «Cenizas de Cera»</div>`;stopAuto();play(AU_END,CAP.firstElementChild);return}
- const nv=i!=cur||!MI.src;cur=i;step=s;st.set("tn-pos",cur);prog.style.width=((cur+1)/V.length*100)+"%";
+ const nv=i!=cur||!MI.src;cur=i;step=s;unpause();st.set("tn-pos",cur);st.set("tn-step",s);prog.style.width=((cur+1)/V.length*100)+"%";
  const v=V[i];
  if(nv||!MI.getAttribute("src")){MI.classList.remove("kb");MI.src=`img/v${v[1]}.webp`;MI.alt=`Viñeta ${+v[1]}: ${v[2]}`;void MI.offsetWidth;MI.classList.add("kb")}
  ML.textContent=`Pág. ${v[0]+1} · Viñeta ${+v[1]} de ${V.length} · ${v[2]}`;
@@ -211,22 +215,36 @@ function go(i,s){
  if(V[i+1]){const pre=new Image();pre.src=`img/v${V[i+1][1]}.webp`}
  // Audio de la línea que acaba de aparecer; en Auto, avanza al terminar
  const l=s>0?v[4][s-1]:null;
- const done=ok=>{if(!running)return;clearTimeout(tm);tm=setTimeout(()=>{if(running)next()},ok?600:!l?1800:l[0]=="s"?1500:3800)};
+ const done=ok=>{if(!running)return;clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},ok?600:!l?1800:l[0]=="s"?1500:3800)};
  if(l)play(AU[i][s-1],CAP.lastElementChild,done);else{stopA();done(false)}
 }
 function next(){const n=V[cur][4].length;if(step<n)go(cur,step+1);else go(cur+1,0)}
 function prev(){if(step>0)go(cur,step-1);else if(cur>0)go(cur-1,V[cur-1][4].length)}
-function stopAuto(){running=false;clearTimeout(tm);stopA();MA.classList.remove("hot");MA.textContent="Auto"}
-MA.addEventListener("click",()=>{if(running)return stopAuto();running=true;MA.classList.add("hot");MA.textContent="Pausa";next()});
+function stopAuto(){running=false;clearTimeout(tm);stopA();unpause();MA.classList.remove("hot");MA.textContent="Auto";MA.setAttribute("aria-pressed","false");paintZ()}
+// Pausa real: congela la voz y el avance donde van; «Seguir» retoma desde ese mismo punto
+let paused=false;const MZ=document.getElementById("mz");
+function busy(){return running||(A.src&&!A.paused&&!A.ended)}
+function paintZ(){MZ.hidden=!(paused||busy());MZ.textContent=paused?"▶ Seguir":"⏸";MZ.classList.toggle("paused",paused);MZ.setAttribute("aria-label",paused?"Seguir":"Pausar")}
+function unpause(){paused=false}
+function pause(){if(paused)return;paused=true;clearTimeout(tm);A.pause();paintZ()}
+function resume(){if(!paused)return;paused=false;
+ if(A.src&&!A.ended&&A.currentTime>0&&A.onended)A.play().catch(()=>{});
+ else if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},600)}
+ paintZ()}
+MZ.addEventListener("click",()=>paused?resume():pause());
+A.addEventListener("play",paintZ);A.addEventListener("pause",()=>setTimeout(paintZ,50));A.addEventListener("ended",()=>setTimeout(paintZ,50));
+// si sales de la página o bloqueas el celular, se pausa solo
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode=="motion"&&busy())pause()});
+MA.addEventListener("click",()=>{if(running)return stopAuto();running=true;MA.classList.add("hot");MA.textContent="Auto ✓";MA.setAttribute("aria-pressed","true");paintZ();next()});
 const MS=document.getElementById("ms");
 function paintS(){MS.textContent=snd?"🔊":"🔇";MS.setAttribute("aria-label",snd?"Silenciar voces":"Activar voces");MS.setAttribute("aria-pressed",snd)}
 paintS();
-MS.addEventListener("click",()=>{snd=!snd;st.set("tn-snd",snd?"1":"0");paintS();if(!snd){stopA();if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running)next()},2500)}}else if(step>0&&cur<V.length)play(AU[cur][step-1],CAP.lastElementChild,ok=>{if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running)next()},ok?600:3800)}})});
+MS.addEventListener("click",()=>{snd=!snd;st.set("tn-snd",snd?"1":"0");paintS();if(!snd){stopA();if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},2500)}}else if(step>0&&cur<V.length)play(AU[cur][step-1],CAP.lastElementChild,ok=>{if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},ok?600:3800)}})});
 document.getElementById("mn").addEventListener("click",()=>{stopAuto();next()});
 document.getElementById("mp").addEventListener("click",()=>{stopAuto();prev()});
 document.getElementById("mx").addEventListener("click",()=>closeMo(false));
 document.getElementById("stage").addEventListener("click",e=>{stopAuto();(e.clientX<innerWidth*.3?prev:next)()});
-addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Escape")closeMo(false)});
+addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Escape")closeMo(false);else if(e.key=="p"||e.key=="P"||e.key=="k")paused?resume():busy()&&pause()});
 
 const saved=+st.get("tn-pos");if(saved>0)cur=Math.min(saved,V.length-1);
 setMode(location.hash.slice(1)||st.get("tn-mode")||"libro");
