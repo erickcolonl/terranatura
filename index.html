@@ -100,12 +100,14 @@ main{max-width:980px;margin:0 auto;padding:0 0 64px}
 #ms{font-size:18px;padding:0 10px!important}
 .vt .play{margin-left:10px;border:1px solid #ffffff26;background:var(--bg2);border-radius:999px;min-height:32px;padding:0 12px;font-size:13px;color:var(--ink)}
 .vt .play.hot{background:var(--cy);color:#06222e;border-color:var(--cy);font-weight:600}
+@media(max-width:480px){#mh span{display:none}}
 #mlab{flex:1;font-size:14px;color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 <section id="mo" aria-label="Motion comic">
 <div id="stage"><img id="mimg" alt=""><div id="cap" aria-live="polite"></div></div>
 <div id="mbar">
 <button id="mx" aria-label="Salir del modo motion">✕</button>
+<button id="mh" aria-label="Volver al inicio" title="Volver al inicio">⏮<span> Inicio</span></button>
 <button id="mp" aria-label="Anterior">◀</button>
 <span id="mlab"></span>
 <button id="ms" aria-label="Sonido">🔊</button>
@@ -243,8 +245,10 @@ MS.addEventListener("click",()=>{snd=!snd;st.set("tn-snd",snd?"1":"0");paintS();
 document.getElementById("mn").addEventListener("click",()=>{stopAuto();next()});
 document.getElementById("mp").addEventListener("click",()=>{stopAuto();prev()});
 document.getElementById("mx").addEventListener("click",()=>closeMo(false));
+// ⏮ Inicio: vuelve a la viñeta 1, sin líneas, para empezar la historia desde cero
+document.getElementById("mh").addEventListener("click",()=>{stopAuto();go(0,0)});
 document.getElementById("stage").addEventListener("click",e=>{stopAuto();(e.clientX<innerWidth*.3?prev:next)()});
-addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Escape")closeMo(false);else if(e.key=="p"||e.key=="P"||e.key=="k")paused?resume():busy()&&pause()});
+addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Home"){stopAuto();go(0,0)}else if(e.key=="Escape")closeMo(false);else if(e.key=="p"||e.key=="P"||e.key=="k")paused?resume():busy()&&pause()});
 
 const saved=+st.get("tn-pos");if(saved>0)cur=Math.min(saved,V.length-1);
 setMode(location.hash.slice(1)||st.get("tn-mode")||"libro");
