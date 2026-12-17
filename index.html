@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terranatura – Episodio 1</title>
+<meta name="claude:search" content="Lector web de manga y motion comic del Episodio 1 de Terranatura, «El Pulso de la Savia». Se lee en tres modos: solo viñetas en scroll vertical tipo webtoon, modo libro con narración y diálogos bajo cada viñeta, y motion comic con una viñeta a la vez que avanza al tocar. Fondo violeta oscuro con acentos cian y ámbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a1c;--bg2:#1d1230;--ink:#efe8f7;--dim:#b3a6c6;--cy:#45e3ee;--am:#f3b13c;--pu:#b46cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{position:relative;min-height:62vh;display:grid;align-items:end;overflow:hidden}
+#hero img{position:absolute;inset:0;height:100%;object-fit:cover}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 96%)}
+#hero div{position:relative;z-index:1;padding:24px 16px 20px;max-width:1240px;margin:0 auto;width:100%}
+#hero p{margin:0 0 6px;color:var(--cy);font-weight:600}
+#hero h1{font-size:clamp(34px,7vw,56px)}
+#hero h2{font-size:clamp(20px,3.6vw,28px);color:var(--am);margin-top:8px;font-weight:700}
+</style>
+<header id="hero">
+<img src="img/v01.webp" alt="El Gran Árbol de Terranatura">
+<div><p>Episodio 1</p><h1>Terranatura</h1><h2>El Pulso de la Savia</h2></div>
+</header>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+#bar>div{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--bg2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:999px;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--cy);color:#06222e;font-weight:600}
+#sc{display:flex;gap:6px;overflow-x:auto;flex:1 1 260px}
+#sc button{flex:none;border:1px solid #ffffff22;background:none;border-radius:8px;min-height:40px;padding:0 10px;font-size:14px;color:var(--dim)}
+#sc button:hover{color:var(--ink);border-color:var(--am)}
+#prog{height:3px;background:var(--am);width:0}
+</style>
+<nav id="bar" aria-label="Lector">
+<div>
+<div class="seg" role="group" aria-label="Modo">
+<button data-m="limpio">Limpio</button><button data-m="libro">Libro</button><button data-m="motion">Motion</button>
+</div>
+<div id="sc"></div>
+</div>
+<div id="prog"></div>
+</nav>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 0 64px}
+.pg{padding:32px 16px 8px;color:var(--am);font-size:clamp(22px,4vw,30px)}
+.pg small{display:block;font:600 14px Inter,sans-serif;color:var(--dim);margin-bottom:4px}
+.vn{margin:0 0 6px}
+.vn figure{margin:0}
+.limpio .vn{margin:0}
+.limpio .tx,.limpio .vt{display:none}
+.vt{padding:10px 16px 4px;font-size:13px;color:var(--dim)}
+.vt b{color:var(--cy);font-weight:600}
+.tx{padding:6px 16px 28px;display:grid;gap:8px;max-width:70ch}
+.n{background:#f3b13c1a;border-left:3px solid var(--am);padding:8px 12px;font-style:italic}
+.d{padding:2px 0}.d span{color:var(--cy);font-weight:600;margin-right:6px}
+.d.ly span{color:var(--pu)}.d.ot span{color:var(--am)}
+.p{color:var(--dim);font-style:italic}.p span{font-style:normal}
+.s{font:800 22px "Shippori Mincho B1",serif;color:var(--am);letter-spacing:.02em}
+.end{text-align:center;padding:48px 16px;color:var(--dim)}
+.end h3{color:var(--ink);font-size:28px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12px;color:#06222e;background:var(--cy);border-radius:4px;padding:0 6px;margin-left:6px;font-weight:600}
+</style>
+<main id="read" class="libro"></main>
+
+<style>
+#mo{position:fixed;inset:0;z-index:10;background:#07040c;display:none;flex-direction:column}
+#mo.on{display:flex}
+#stage{position:relative;flex:1;overflow:hidden;display:grid;place-items:center}
+#stage img{width:100%;height:100%;object-fit:contain;transform-origin:center}
+#stage img.kb{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:16px;display:grid;gap:8px;justify-items:center;pointer-events:none}
+#cap>div{max-width:min(680px,94%);background:#120a1ce6;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;animation:up .35s ease-out}
+#cap .n{border-radius:0 12px 12px 0}
+#cap .s{background:none;border:0;font-size:clamp(28px,6vw,48px);text-shadow:0 2px 12px #000}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#mbar{display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#120a1c}
+#mbar button{border:1px solid #ffffff26;background:var(--bg2);border-radius:10px;min-height:44px;padding:0 14px}
+#mbar button.hot{background:var(--cy);color:#06222e;border-color:var(--cy);font-weight:600}
+#mlab{flex:1;font-size:14px;color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section id="mo" aria-label="Motion comic">
+<div id="stage"><img id="mimg" alt=""><div id="cap" aria-live="polite"></div></div>
+<div id="mbar">
+<button id="mx" aria-label="Salir del modo motion">✕</button>
+<button id="mp" aria-label="Anterior">◀</button>
+<span id="mlab"></span>
+<button id="ma">Auto</button>
+<button id="mn" class="hot" aria-label="Siguiente">▶</button>
+</div>
+</section>
+
+<script>
+{
+const P=[
+{t:"El turno y el silencio"},{t:"El despertar y la sombra en la frontera"},{t:"La prueba y la huida"},{t:"La Frontera Prohibida y el juramento"}];
+// [página, n.º, título, nueva?, líneas]  tipos: n narración · d diálogo · p pensamiento/susurro/off · s sonido
+const V=[
+[0,"01","La Inmensidad de Terranatura",0,[["n","En el Gran Árbol, la vida se mide por la altura. Quienes nacen con alas gobiernan la luz; quienes nacen en la sombra sostienen el mundo."]]],
+[0,"02","La Cantina de Resina",1,[["n","La noche anterior."],["d","Garo","¡Mañana me toca la guardia del puente viejo! Armadura prestada y todo."],["d","Torin","Cuídala, muchacho. Esa abeja dorada en el pecho es de la Copa... y la Copa cobra hasta los rasguños."],["d","Kairo","Y vuelve temprano. Tu hermana te guardó caldo."],["d","Garo","Yo siempre vuelvo, Kairo."]]],
+[0,"03","El Taller en la Penumbra",0,[["n","La Corteza Media. Donde el vapor de savia nunca descansa y el sonido de los martillos ahoga el murmullo de los cielos."],["p","Torin (voz en off)","¡Kairo! Sella esa válvula antes del cambio de turno o el conducto cuatro inunda el nivel de abajo."],["d","Kairo","Ya casi. ¿Garo volvió?"],["p","Torin (voz en off)","Nada desde anoche. Su hermanita ya vino a preguntar dos veces."],["d","Kairo","Termino aquí y bajo al puente a buscarlo."]]],
+[0,"04","La Marca del Despreciado",0,[["n","Los Odonata nacen para el cielo. Kairo nació para la grieta."],["p","Kairo (pensamiento)","Tsk... No necesito las alas de la Alta Copa para leer el flujo de este árbol."]]],
+[0,"05","La Anomalía en la Savia",0,[["s","...TSSS... CRACK..."],["d","Kairo","¿Qué...? La savia está fría. Y este color... no es resina normal."]]],
+[0,"06","El Primer Encuentro con la Plaga",0,[["s","...CLACK... CLACK..."],["p","Kairo (susurro)","¿Garo...? Garo, soy yo. ¿Qué haces tan lejos del puente...? Espera... ¿qué tienes en el cuello?"]]],
+[1,"07","El Ataque Repentino",0,[["s","¡SHRRAAK!"],["d","Kairo","¡Ngh—! ¡Garo, para! ¡Soy Kairo!"],["n","Los infectados ya no sienten dolor ni miedo. Solo responden al pulso de las esporas."]]],
+[1,"08","Fase 2: Resonancia Sensorial",0,[["s","...BZZZ... TING..."],["p","Kairo (pensamiento)","¡Es demasiado rápido...! No, espera... puedo ver cómo se mueve el aire antes de que golpee."]]],
+[1,"09","Hilos desde la Oscuridad",0,[["s","¡THWIP! ¡ZAAK!"],["d","Kairo","¿Qué—? ¡Hilos de seda!"]]],
+[1,"10","La Aparición de Lyra",0,[["n","En la Corteza Media solo hay una cosa más temida que la Plaga... quienes cruzan desde la Sombra."],["d","Lyra","Qué torpe eres, libélula sin alas. Si haces tanto ruido, atraerás a toda la colmena infectada."],["d","Kairo","¡Suéltalo! ¡Es Garo... es uno de los nuestros!"],["d","Lyra","Ya no. Lo que mueve ese cuerpo no es tu amigo."]]],
+[1,"11","Dos Mundos Frente a Frente",0,[["d","Kairo","Tú eres de Arachnida... ¿Qué haces en los conductos de la Corteza Media?"],["d","Lyra","Lo mismo que tú deberías estar haciendo: intentar que este árbol no se muera."]]],
+[2,"12","La Prueba del Sabotaje",0,[["d","Lyra","No me mires así. No somos nosotros quienes envenenan la savia. Mira esto..."],["n","Esporas selladas en seda endurecida. Ningún hongo de la Hojarasca crece así... alguien lo alimentó."]]],
+[2,"13","La Sospecha",0,[["d","Kairo","Espera... ese brillo dorado. Yo he visto algo así antes, en los cargamentos que suben hacia—"]]],
+[2,"14","El Aullido del Subsuelo",0,[["s","...KRRAAAACK... BZZZZ..."],["d","Lyra","Maldición. El pulso de tu amigo atrajo a la patrulla infectada desde el túnel inferior."]]],
+[2,"15","La Tregua Temporal",0,[["d","Kairo","Si nos quedamos, nos rodean. El conducto cuatro pasa justo encima del puente viejo... tengo una idea."],["d","Lyra","Más te vale, libélula. Y cuando salgamos de esta... tendrás que decidir a quién le crees."]]],
+[2,"16","La Lectura del Aire",1,[["s","¡FWIP!"],["d","Kairo","¡Abajo!"],["p","Lyra (pensamiento)","...Lo vio antes que yo."]]],
+[2,"17","El Pulso de la Savia",1,[["s","¡KA-THOOOOM!"],["d","Kairo","Lo siento, Torin... ¡el conducto cuatro se va con ellos! ¡Ahora, Lyra!"]]],
+[2,"18","La Fuga Hacia el Abismo",0,[["n","En Terranatura, bajar a la sombra es una sentencia de muerte... pero quedarse en la luz podría ser mucho peor."],["s","¡WHOOOSH!"]]],
+[3,"19","Aterrizaje en el Puente de Seda",0,[["n","La Frontera Prohibida. El único lugar donde la luz de la Corteza Media muere y comienza el dominio de la Sombra."],["s","¡THOOM!"]]],
+[3,"20","El Rastro de la Sombra",0,[["d","Lyra","Mira allá abajo... las raíces no están brillando como siempre. La Plaga Blanca ya está bajando hacia nuestros nidos."],["d","Kairo","¿Quién querría envenenar las raíces del árbol en el que todos vivimos?"]]],
+[3,"21","El Eco del Verdadero Enemigo",0,[["d","Lyra","Nadie destruye su propia casa, libélula... a menos que quiera construir otra encima."]]],
+[3,"22","El Juramento de la Libélula",0,[["d","Kairo","Garo bajó a cuidar ese puente y no volvió. Si la naturaleza me dejó sin alas pero me dio la capacidad de sentir el pulso de este árbol... entonces no voy a quedarme mirando cómo muere."],["n","Ese día, en el borde del abismo, nació una promesa que desafiaría la ley de los tres estratos."]]],
+[3,"23","La Sombra en la Cima",0,[["n","Mientras tanto, muy por encima de la niebla... en los salones dorados donde nunca llega la sombra..."],["p","Voz desconocida (en off)","El conducto cuatro reventó... pero las esporas ya cruzaron la Frontera. Que comience la Gran Muda."]]]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const cls=w=>/Lyra/.test(w)?" ly":/Kairo/.test(w)?"":" ot";
+const line=l=>l[0]=="n"?`<div class="n">${esc(l[1])}</div>`:l[0]=="s"?`<div class="s">${esc(l[1])}</div>`:`<div class="${l[0]}${cls(l[1])}"><span>${esc(l[1])}:</span>«${esc(l[2])}»</div>`;
+const R=document.getElementById("read"),SC=document.getElementById("sc");
+let h="";
+V.forEach((v,i)=>{
+ if(!i||V[i-1][0]!=v[0])h+=`<h2 class="pg" id="pag${v[0]+1}"><small>Página ${v[0]+1}</small>${esc(P[v[0]].t)}</h2>`;
+ h+=`<article class="vn" id="v${v[1]}" data-i="${i}"><div class="vt"><b>Viñeta ${+v[1]}</b> · ${esc(v[2])}</div><figure><img src="img/v${v[1]}.webp" alt="Viñeta ${+v[1]}: ${esc(v[2])}" loading="${i<2?"eager":"lazy"}" width="1440" height="810"></figure><div class="tx">${v[4].map(line).join("")}</div></article>`;
+});
+h+=`<div class="end"><h3>Fin del Episodio 1</h3><p>Continuará en el Episodio 2: «Cenizas de Cera»</p></div>`;
+R.innerHTML=h;
+SC.innerHTML=P.map((p,i)=>`<button data-p="${i+1}">Pág. ${i+1}</button>`).join("");
+SC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(mode=="motion"){go(V.findIndex(v=>v[0]==b.dataset.p-1),0)}else document.getElementById("pag"+b.dataset.p).scrollIntoView({behavior:"smooth"})});
+
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let mode="libro",cur=0,step=0,auto=null;
+const MB=document.querySelectorAll(".seg button");
+function setMode(m){
+ mode=["limpio","libro","motion"].includes(m)?m:"libro";
+ MB.forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));
+ if(mode=="motion"){openMo()}else{closeMo(true);R.className=mode}
+ if(location.hash.slice(1)!=mode)history.replaceState(null,"","#"+mode);
+ st.set("tn-mode",mode);
+}
+MB.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+addEventListener("hashchange",()=>setMode(location.hash.slice(1)));
+
+const prog=document.getElementById("prog");
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=+e.target.dataset.i;st.set("tn-pos",cur);prog.style.width=((cur+1)/V.length*100)+"%"}})},{rootMargin:"-45% 0px -45% 0px"});
+R.querySelectorAll(".vn").forEach(a=>io.observe(a));
+
+const MO=document.getElementById("mo"),MI=document.getElementById("mimg"),CAP=document.getElementById("cap"),ML=document.getElementById("mlab"),MA=document.getElementById("ma");
+function openMo(){MO.classList.add("on");document.body.style.overflow="hidden";go(cur,0)}
+function closeMo(keep){MO.classList.remove("on");document.body.style.overflow="";stopAuto();if(!keep)setMode(R.className||"libro");document.getElementById("v"+V[cur][1]).scrollIntoView()}
+function go(i,s){
+ if(i<0)return;
+ if(i>=V.length){CAP.innerHTML=`<div class="n">FIN DEL EPISODIO 1 — Continuará en el Episodio 2: «Cenizas de Cera»</div>`;stopAuto();return}
+ const nv=i!=cur||!MI.src;cur=i;step=s;st.set("tn-pos",cur);prog.style.width=((cur+1)/V.length*100)+"%";
+ const v=V[i];
+ if(nv||!MI.getAttribute("src")){MI.classList.remove("kb");MI.src=`img/v${v[1]}.webp`;MI.alt=`Viñeta ${+v[1]}: ${v[2]}`;void MI.offsetWidth;MI.classList.add("kb")}
+ ML.textContent=`Pág. ${v[0]+1} · Viñeta ${+v[1]} de ${V.length} · ${v[2]}`;
+ CAP.innerHTML=v[4].slice(0,s).slice(-2).map(line).join("");
+ if(V[i+1]){const pre=new Image();pre.src=`img/v${V[i+1][1]}.webp`}
+}
+function next(){const n=V[cur][4].length;if(step<n)go(cur,step+1);else go(cur+1,0)}
+function prev(){if(step>0)go(cur,step-1);else if(cur>0)go(cur-1,V[cur-1][4].length)}
+function stopAuto(){clearInterval(auto);auto=null;MA.classList.remove("hot");MA.textContent="Auto"}
+MA.addEventListener("click",()=>{if(auto)return stopAuto();MA.classList.add("hot");MA.textContent="Pausa";next();auto=setInterval(next,3800)});
+document.getElementById("mn").addEventListener("click",()=>{stopAuto();next()});
+document.getElementById("mp").addEventListener("click",()=>{stopAuto();prev()});
+document.getElementById("mx").addEventListener("click",()=>closeMo(false));
+document.getElementById("stage").addEventListener("click",e=>{stopAuto();(e.clientX<innerWidth*.3?prev:next)()});
+addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Escape")closeMo(false)});
+
+const saved=+st.get("tn-pos");if(saved>0)cur=Math.min(saved,V.length-1);
+setMode(location.hash.slice(1)||st.get("tn-mode")||"libro");
+if(mode!="motion"&&saved>0)requestAnimationFrame(()=>document.getElementById("v"+V[cur][1]).scrollIntoView());
+}
+</script>
+</body>
+</html>
