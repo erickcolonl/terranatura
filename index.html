@@ -147,8 +147,8 @@ const V=[
 [3,"22","El Juramento de la Libélula",0,[["d","Kairo","Garo bajó a cuidar ese puente y no volvió. Si la naturaleza me dejó sin alas pero me dio la capacidad de sentir el pulso de este árbol... entonces no voy a quedarme mirando cómo muere."],["n","Ese día, en el borde del abismo, nació una promesa que desafiaría la ley de los tres estratos."]]],
 [3,"23","La Sombra en la Cima",0,[["n","Mientras tanto, muy por encima de la niebla... en los salones dorados donde nunca llega la sombra..."],["p","Voz desconocida (en off)","El conducto cuatro reventó... pero las esporas ya cruzaron la Frontera. Que comience la Gran Muda."]]]
 ];
-// Audio de ElevenLabs: audio/NN-Personaje-k.mp3 (k cuenta por personaje dentro de la viñeta; los sonidos «s» no tienen audio)
-const AU=V.map(v=>{const c={};return v[4].map(l=>{if(l[0]=="s")return null;const w=l[0]=="n"?"Narrador":l[1].split(/[ (]/)[0];c[w]=(c[w]||0)+1;return `audio/${v[1]}-${w}-${c[w]}.mp3`})});
+// Audio de ElevenLabs: audio/NN-Personaje-k.mp3 (k cuenta por personaje dentro de la viñeta); los sonidos «s» son efectos: audio/NN-SFX-1.mp3
+const AU=V.map(v=>{const c={};return v[4].map(l=>{if(l[0]=="s")return `audio/${v[1]}-SFX-1.mp3`;const w=l[0]=="n"?"Narrador":l[1].split(/[ (]/)[0];c[w]=(c[w]||0)+1;return `audio/${v[1]}-${w}-${c[w]}.mp3`})});
 const AU_END="audio/24-Narrador-1.mp3";
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const cls=w=>/Lyra/.test(w)?" ly":/Kairo/.test(w)?"":" ot";
@@ -218,10 +218,10 @@ function go(i,s){
  // Audio de la línea que acaba de aparecer; en Auto, avanza al terminar
  const l=s>0?v[4][s-1]:null;
  const done=ok=>{if(!running)return;clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},ok?600:!l?1800:l[0]=="s"?1500:3800)};
- if(l)play(AU[i][s-1],CAP.lastElementChild,done);else{stopA();done(false)}
+ if(l)play(AU[i][s-1],l[0]=="s"?null:CAP.lastElementChild,done);else{stopA();done(false)}
 }
-// En Motion no se muestran los sonidos escritos («s»): se saltan al avanzar y al retroceder
-const isS=(i,s)=>s>0&&V[i][4][s-1][0]=="s";
+// En Motion no se muestran los sonidos escritos («s»): con sonido activado se escucha el efecto; sin sonido, ese paso se salta
+const isS=(i,s)=>!snd&&s>0&&V[i][4][s-1][0]=="s";
 function lastStep(i){let s=V[i][4].length;while(isS(i,s))s--;return s}
 function next(){const n=V[cur][4].length;let s=step+1;while(s<=n&&isS(cur,s))s++;if(s<=n)go(cur,s);else go(cur+1,0)}
 function prev(){let s=step-1;while(isS(cur,s))s--;if(step>0)go(cur,Math.max(s,0));else if(cur>0)go(cur-1,lastStep(cur-1))}
