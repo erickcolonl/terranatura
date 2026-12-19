@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terranatura – Episodio 2</title>
+<meta name="claude:search" content="Lector web de manga y motion comic del Episodio 2 de Terranatura, «Cenizas de Cera». Se lee en tres modos: solo viñetas en scroll vertical tipo webtoon, modo libro con narración y diálogos bajo cada viñeta, y motion comic con una viñeta a la vez que avanza al tocar. Fondo violeta oscuro con acentos cian y ámbar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#120a1c;--bg2:#1d1230;--ink:#efe8f7;--dim:#b3a6c6;--cy:#45e3ee;--am:#f3b13c;--pu:#b46cff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shippori Mincho B1",Georgia,serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#hero{position:relative;min-height:62vh;display:grid;align-items:end;overflow:hidden}
+#hero img{position:absolute;inset:0;height:100%;object-fit:cover}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,var(--bg) 96%)}
+#hero div{position:relative;z-index:1;padding:24px 16px 20px;max-width:1240px;margin:0 auto;width:100%}
+#hero p{margin:0 0 6px;color:var(--cy);font-weight:600}
+#hero h1{font-size:clamp(34px,7vw,56px)}
+#hero a.epl{color:var(--am);font-weight:600;margin-left:6px}
+#hero h2{font-size:clamp(20px,3.6vw,28px);color:var(--am);margin-top:8px;font-weight:700}
+</style>
+<header id="hero">
+<img src="img/v01.webp" alt="Zefiro baja con el correo de la Copa al amanecer">
+<div><p>Episodio 2 · <a class="epl" href="../">← Episodio 1</a></p><h1>Terranatura</h1><h2>Cenizas de Cera</h2></div>
+</header>
+
+<style>
+#bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14}
+#bar>div{max-width:1240px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;background:var(--bg2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;min-height:40px;padding:0 14px;border-radius:999px;color:var(--dim)}
+.seg button[aria-pressed=true]{background:var(--cy);color:#06222e;font-weight:600}
+#sc{display:flex;gap:6px;overflow-x:auto;flex:1 1 260px}
+#sc button{flex:none;border:1px solid #ffffff22;background:none;border-radius:8px;min-height:40px;padding:0 10px;font-size:14px;color:var(--dim)}
+#sc button:hover{color:var(--ink);border-color:var(--am)}
+#prog{height:3px;background:var(--am);width:0}
+</style>
+<nav id="bar" aria-label="Lector">
+<div>
+<div class="seg" role="group" aria-label="Modo">
+<button data-m="limpio">Limpio</button><button data-m="libro">Libro</button><button data-m="motion">Motion</button>
+</div>
+<div id="sc"></div>
+</div>
+<div id="prog"></div>
+</nav>
+
+<style>
+main{max-width:980px;margin:0 auto;padding:0 0 64px}
+.pg{padding:32px 16px 8px;color:var(--am);font-size:clamp(22px,4vw,30px)}
+.pg small{display:block;font:600 14px Inter,sans-serif;color:var(--dim);margin-bottom:4px}
+.vn{margin:0 0 6px}
+.vn figure{margin:0}
+.limpio .vn{margin:0}
+.limpio .tx,.limpio .vt{display:none}
+.vt{padding:10px 16px 4px;font-size:13px;color:var(--dim)}
+.vt b{color:var(--cy);font-weight:600}
+.tx{padding:6px 16px 28px;display:grid;gap:8px;max-width:70ch}
+.n{background:#f3b13c1a;border-left:3px solid var(--am);padding:8px 12px;font-style:italic}
+.d{padding:2px 0}.d span{color:var(--cy);font-weight:600;margin-right:6px}
+.d.ly span{color:var(--pu)}.d.ot span{color:var(--am)}
+.p{color:var(--dim);font-style:italic}.p span{font-style:normal}
+.n.r{font-style:normal;font-weight:600;letter-spacing:.03em;border-left-color:var(--cy);background:#45e3ee14}
+.s{font:800 22px "Shippori Mincho B1",serif;color:var(--am);letter-spacing:.02em}
+.end{text-align:center;padding:48px 16px;color:var(--dim)}
+.end h3{color:var(--ink);font-size:28px;margin-bottom:8px}
+.badge{display:inline-block;font-size:12px;color:#06222e;background:var(--cy);border-radius:4px;padding:0 6px;margin-left:6px;font-weight:600}
+</style>
+<main id="read" class="libro"></main>
+
+<style>
+#mo{position:fixed;inset:0;z-index:10;background:#07040c;display:none;flex-direction:column}
+#mo.on{display:flex}
+#stage{position:relative;flex:1;overflow:hidden;display:grid;place-items:center}
+#stage img{width:100%;height:100%;object-fit:contain;transform-origin:center}
+#stage img.kb{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+#cap{position:absolute;left:0;right:0;bottom:0;padding:16px;display:grid;gap:8px;justify-items:center;pointer-events:none}
+#cap>div{max-width:min(680px,94%);background:#120a1ce6;border:1px solid #ffffff22;border-radius:12px;padding:10px 14px;animation:up .35s ease-out}
+#cap .n{border-radius:0 12px 12px 0}
+#cap .s{background:none;border:0;font-size:clamp(28px,6vw,48px);text-shadow:0 2px 12px #000}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#mbar{display:flex;gap:8px;align-items:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#120a1c}
+#mbar button{border:1px solid #ffffff26;background:var(--bg2);border-radius:10px;min-height:44px;padding:0 14px}
+#mbar button[hidden]{display:none}
+#mz{font-size:18px;padding:0 12px!important}
+#mz.paused{background:var(--am);color:#2a1700;border-color:var(--am);font-weight:600}
+#mbar button.hot{background:var(--cy);color:#06222e;border-color:var(--cy);font-weight:600}
+#cap>div.say,.tx>div.say{box-shadow:0 0 0 2px var(--cy),0 0 18px #45e3ee55}
+.tx>div.say{border-radius:8px;background:#45e3ee14}
+#ms{font-size:18px;padding:0 10px!important}
+.vt .play{margin-left:10px;border:1px solid #ffffff26;background:var(--bg2);border-radius:999px;min-height:32px;padding:0 12px;font-size:13px;color:var(--ink)}
+.vt .play.hot{background:var(--cy);color:#06222e;border-color:var(--cy);font-weight:600}
+@media(max-width:480px){#mh span{display:none}}
+#mlab{flex:1;font-size:14px;color:var(--dim);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+<section id="mo" aria-label="Motion comic">
+<div id="stage"><img id="mimg" alt=""><div id="cap" aria-live="polite"></div></div>
+<div id="mbar">
+<button id="mx" aria-label="Salir del modo motion">✕</button>
+<button id="mh" aria-label="Volver al inicio" title="Volver al inicio">⏮<span> Inicio</span></button>
+<button id="mp" aria-label="Anterior">◀</button>
+<span id="mlab"></span>
+<button id="ms" aria-label="Sonido">🔊</button>
+<button id="mz" aria-label="Pausar" hidden>⏸</button>
+<button id="ma">Auto</button>
+<button id="mn" class="hot" aria-label="Siguiente">▶</button>
+</div>
+</section>
+
+<script>
+{
+const P=[
+{t:"Cartas de Zefiro"},{t:"Abajo: el despertar"},{t:"Arriba: la ley de la Copa"},{t:"Abajo: el carrete"},{t:"Arriba: cenizas de cera"},{t:"El mirador y el gancho"}];
+// [página, n.º, título, nueva?, líneas]  tipos: n narración · d diálogo · p pensamiento/susurro/off · s sonido
+const V=[
+[0,"01","El correo del amanecer",0,[["r","Cartas de Zefiro"],["n","Un día y una noche después."],["s","...vrrrrrr..."]]],
+[0,"02","El conducto cuatro",0,[["d","Zefiro","Vaya, vaya... alguien abrió la maestra."],["n","Donde ayer corría la savia, hoy hay ámbar. Y dentro del ámbar, siluetas."]]],
+[0,"03","El bando",0,[["s","¡TAK!"],["d","Zefiro","¡Correo de la Copa! Leer no cuesta... todavía."],["d","Obrero 1","¿Más savia arriba? Si ya no nos alcanza ni para las lámparas."]]],
+[0,"04","La ventana de Nila",0,[["d","Nila","Señor Zefiro... ¿vio a mi hermano? Es guardia del puente viejo. Le guardé caldo."],["d","Zefiro","..."],["d","Zefiro","No, pequeña. No lo vi."]]],
+[0,"05","Episodio 2 — Cenizas de Cera",0,[["r","EPISODIO 2 — CENIZAS DE CERA"]]],
+[1,"06","Luz violeta",1,[["s","...plic... plic..."],["p","Kairo (pensamiento)","¿Violeta...? Aquí no llega el ámbar."]]],
+[1,"07","El refugio de seda",0,[["n","El borde de la Hojarasca. Aquí las casas no se construyen: se tejen."]]],
+[1,"08","Vendajes",0,[["d","Kairo","Ngh—"],["d","Lyra (de espaldas)","Si te mueves, se abre. Y no pienso coserte dos veces."]]],
+[1,"09","Un día y una noche",0,[["d","Kairo","¿Cuánto dormí?"],["d","Lyra","Un día y una noche. Hablas dormido."],["d","Lyra","Dices «Garo». Mucho."]]],
+[1,"10","Recuerdo",0,[["p","Garo (eco)","Yo siempre vuelvo, Kairo."]]],
+[1,"11","¿Qué eres?",0,[["d","Lyra","Y sangras por la nariz cada vez que esos ojos tuyos hacen... eso."],["d","Lyra","¿Qué eres, libélula?"],["d","Kairo","No lo sé."]]],
+[1,"12","Los hilos hablan",0,[["s","...tin... tin-tin..."],["n","En la Hojarasca, los hilos hablan. Y casi nunca traen buenas noticias."]]],
+[1,"13","Patrulla",0,[["p","Lyra (susurro)","Patrulla de mi clan. Si te encuentran aquí, a ti te comen..."],["p","Lyra (susurro)","...y a mí me cuelgan de mis propios hilos. No respires."]]],
+[1,"14","Silencio",0,[]],
+[2,"15","Llega Vex",1,[["s","...bzzzzt..."],["n","Capataz Vex. Gremio de bombeo. Responde ante la Copa por cada gota que no sube."]]],
+[2,"16","La fila",0,[["d","Vex","¿Cuántos días para destapar esto?"],["d","Obrero 2","Con suerte... ocho, capataz."]]],
+[2,"17","El culpable",0,[["d","Vex","¡Ocho días de bombeo perdidos a cuarenta del Tributo!"],["d","Vex","Un saboteador sin alas y su araña reventaron la maestra. Eso dirá el informe."]]],
+[2,"18","La verdad de Torin",0,[["d","Torin","Ese muchacho salvó el nivel de abajo."],["d","Torin","Lo que había en ese túnel no eran obreros, Vex. Tú lo viste."]]],
+[2,"19","La denuncia",0,[["d","Vex","Lo que había en ese túnel es lo que yo diga que había."],["d","Vex","Firma, viejo."]]],
+[2,"20","No firmo",0,[["s","¡RRRIP!"],["d","Torin","Treinta años en estos conductos. No voy a firmar una mentira con estas manos."]]],
+[2,"21","Cadenas",0,[["d","Vex","Llévenlo con el Magistrado de Tránsito."],["s","¡CLANK!"],["n","Nadie levantó la mirada. En la Corteza, mirar también es firmar."]]],
+[2,"22","La orden",0,[["d","Vex","Maestra Hilde. Ácido para los cuerpos, cera para el túnel."],["d","Vex","Nadie entra. Nadie sale. Nadie habla."]]],
+[2,"23","Garo está ahí",0,[["d","Hilde","Ahí abajo está el muchacho Garo. Su hermana querrá enterrarlo."],["d","Vex","Su hermana recibirá su ración del Tributo. Como todos."]]],
+[2,"24","Nila en el cordón",0,[["d","Nila","¡Garo! ¿Dónde está Garo?"],["d","Hilde (arrodillada)","No mires, pequeña. Ven conmigo. Hoy duermes en la fundición."]]],
+[3,"25","El tendón roto",1,[["s","...krrk... krrk..."],["d","Lyra","Tsk. Se partió en la huida."]]],
+[3,"26","Dámelo",0,[["d","Kairo","Dámelo."],["d","Lyra","No toques mis cosas."],["d","Kairo","Arreglo válvulas desde los ocho años. Es lo único que sé hacer bien."]]],
+[3,"27","Manos de obrero",0,[["s","...clic... clic..."],["d","Kairo","El tendón es bueno. Lo que falla es el eje. Una espina de mi llave y listo."]]],
+[3,"28","El estante",0,[["d","Kairo","¿Y todo esto?"],["d","Lyra","Basura que encuentro."],["p","Kairo (pensamiento)","Basura... bien acomodada."]]],
+[3,"29","Gira más suave",0,[["s","¡THWIP!"],["d","Lyra","...Gira más suave."],["d","Kairo","De nada."],["d","Lyra","No dije gracias."]]],
+[3,"30","Desconfianza",0,[["d","Kairo","Esa seda donde venían las esporas... ¿es de tu gente?"],["d","Lyra","Es seda. No es mía."],["d","Lyra","Y tú tampoco sabes de dónde viene tu brillo dorado."]]],
+[3,"31","Tengo que subir",0,[["d","Kairo","Torin, la hermana de Garo... van a creer que lo dejé morir."],["d","Lyra","Si subes, te cuelgan."]]],
+[3,"32","Ellos deciden",0,[["d","Lyra","Arriba ya decidieron qué pasó. Siempre lo deciden ellos."]]],
+[3,"33","Otra vibración",0,[["s","...vuuuuummm..."],["d","Lyra","Esto no es una patrulla. Viene de arriba. Están cerrando algo... y hay mucho calor."]]],
+[3,"34","El conducto cuatro",0,[["d","Kairo","El conducto cuatro."]]],
+[4,"35","Ácido",1,[["s","¡FSSSSSHHH!"]]],
+[4,"36","Cera",0,[["s","...glorp... glorp..."]]],
+[4,"37","El caldero de Hilde",0,[["n","Cera para sellar. Ácido para olvidar. Así entierra la Corteza a sus muertos cuando la Copa tiene prisa."]]],
+[4,"38","No vuelvas",0,[["p","Torin (susurro)","No vuelvas, muchacho."]]],
+[4,"39","Huele dulce",0,[["d","Zefiro (olfatea)","Huele dulce."],["d","Zefiro","Otra vez."]]],
+[4,"40","La hormiga de cera",0,[["d","Hilde","Toma. Para que tengas algo de él que no se queme."],["d","Nila","...Tiene sus antenas."]]],
+[4,"41","El miedo de Vex",0,[["p","Vex (pensamiento)","Ocho días. Que nadie arriba sepa cuántos días se perdieron."]]],
+[5,"42","El arnés",1,[["s","¡TSING!"],["d","Lyra","¿A dónde crees que vas?"]]],
+[5,"43","Solo mirar",0,[["d","Lyra","Llegas al primer andamio y te ven."],["d","Kairo","Entonces no subo. Solo quiero ver."]]],
+[5,"44","Por los hilos",0,[["d","Lyra","Agárrate. Y si gritas, te suelto."],["s","¡ZIIIP!"]]],
+[5,"45","El vientre del árbol",0,[["n","Desde abajo, la Corteza Media parece un cielo de lámparas. Esa noche, el cielo humeaba."]]],
+[5,"46","Destello",0,[["s","...BZZZ... TING..."],["p","Kairo (pensamiento)","No... ahora no..."]]],
+[5,"47","Lo que ve",0,[["s","...tum... tum..."]]],
+[5,"48","El calor",0,[["d","Kairo","Las esporas despiertan con el calor... Garo estaba caliente cuando..."],["d","Lyra","¿Qué ves, libélula?"]]],
+[5,"49","Sembrando",0,[["d","Kairo","No están quemando la Plaga, Lyra."],["d","Kairo","La están sembrando."]]],
+[5,"50","Nieve de ceniza",0,[["d","Niño obrero","¡Mira, está nevando!"],["n","En el Distrito Sur nunca había nevado."]]],
+[5,"51","El caldo",0,[["s","...tum."]]],
+[5,"52","Cierre",0,[]]
+];
+// Audio de ElevenLabs: audio/NN-Personaje-k.mp3 (k = orden entre las líneas con voz de la viñeta); «s» = efecto audio/NN-SFX-1.mp3; «r» = rótulo sin voz
+const AU=[[null,"audio/01-Narrador-1.mp3","audio/01-SFX-1.mp3"],["audio/02-Zefiro-1.mp3","audio/02-Narrador-2.mp3"],["audio/03-SFX-1.mp3","audio/03-Zefiro-1.mp3","audio/03-Obrero1-2.mp3"],["audio/04-Nila-1.mp3",null,"audio/04-Zefiro-2.mp3"],[null],["audio/06-SFX-1.mp3","audio/06-Kairo-1.mp3"],["audio/07-Narrador-1.mp3"],["audio/08-Kairo-1.mp3","audio/08-Lyra-2.mp3"],["audio/09-Kairo-1.mp3","audio/09-Lyra-2.mp3","audio/09-Lyra-3.mp3"],["audio/10-Garo-1.mp3"],["audio/11-Lyra-1.mp3","audio/11-Lyra-2.mp3","audio/11-Kairo-3.mp3"],["audio/12-SFX-1.mp3","audio/12-Narrador-1.mp3"],["audio/13-Lyra-1.mp3","audio/13-Lyra-2.mp3"],[],["audio/15-SFX-1.mp3","audio/15-Narrador-1.mp3"],["audio/16-Vex-1.mp3","audio/16-Obrero2-2.mp3"],["audio/17-Vex-1.mp3","audio/17-Vex-2.mp3"],["audio/18-Torin-1.mp3","audio/18-Torin-2.mp3"],["audio/19-Vex-1.mp3","audio/19-Vex-2.mp3"],["audio/20-SFX-1.mp3","audio/20-Torin-1.mp3"],["audio/21-Vex-1.mp3","audio/21-SFX-1.mp3","audio/21-Narrador-2.mp3"],["audio/22-Vex-1.mp3","audio/22-Vex-2.mp3"],["audio/23-Hilde-1.mp3","audio/23-Vex-2.mp3"],["audio/24-Nila-1.mp3","audio/24-Hilde-2.mp3"],["audio/25-SFX-1.mp3","audio/25-Lyra-1.mp3"],["audio/26-Kairo-1.mp3","audio/26-Lyra-2.mp3","audio/26-Kairo-3.mp3"],["audio/27-SFX-1.mp3","audio/27-Kairo-1.mp3"],["audio/28-Kairo-1.mp3","audio/28-Lyra-2.mp3","audio/28-Kairo-3.mp3"],["audio/29-SFX-1.mp3","audio/29-Lyra-1.mp3","audio/29-Kairo-2.mp3","audio/29-Lyra-3.mp3"],["audio/30-Kairo-1.mp3","audio/30-Lyra-2.mp3","audio/30-Lyra-3.mp3"],["audio/31-Kairo-1.mp3","audio/31-Lyra-2.mp3"],["audio/32-Lyra-1.mp3"],["audio/33-SFX-1.mp3","audio/33-Lyra-1.mp3"],["audio/34-Kairo-1.mp3"],["audio/35-SFX-1.mp3"],["audio/36-SFX-1.mp3"],["audio/37-Narrador-1.mp3"],["audio/38-Torin-1.mp3"],["audio/39-Zefiro-1.mp3","audio/39-Zefiro-2.mp3"],["audio/40-Hilde-1.mp3","audio/40-Nila-2.mp3"],["audio/41-Vex-1.mp3"],["audio/42-SFX-1.mp3","audio/42-Lyra-1.mp3"],["audio/43-Lyra-1.mp3","audio/43-Kairo-2.mp3"],["audio/44-Lyra-1.mp3","audio/44-SFX-1.mp3"],["audio/45-Narrador-1.mp3"],["audio/46-SFX-1.mp3","audio/46-Kairo-1.mp3"],["audio/47-SFX-1.mp3"],["audio/48-Kairo-1.mp3","audio/48-Lyra-2.mp3"],["audio/49-Kairo-1.mp3","audio/49-Kairo-2.mp3"],["audio/50-Niño-1.mp3","audio/50-Narrador-2.mp3"],["audio/51-SFX-1.mp3"],[]];
+const DIM={"01":[1440,810],"02":[1440,810],"03":[1440,810],"04":[1440,810],"05":[1440,810],"06":[1440,810],"07":[1440,810],"08":[1440,810],"09":[1440,810],"10":[1440,810],"11":[1440,810],"12":[1440,810],"13":[1440,810],"14":[1440,810],"15":[1440,810],"16":[1440,810],"17":[1440,810],"18":[1440,810],"19":[1440,810],"20":[1440,810],"21":[1440,810],"22":[1440,810],"23":[1440,810],"24":[1440,810],"25":[1440,810],"26":[1440,810],"27":[1440,810],"28":[1440,810],"29":[1440,810],"30":[1440,810],"31":[1440,810],"32":[1440,810],"33":[1440,810],"34":[1440,810],"35":[1440,810],"36":[1440,810],"37":[1440,810],"38":[1440,810],"39":[1440,811],"40":[1440,810],"41":[1440,810],"42":[1440,811],"43":[1440,810],"44":[1440,810],"45":[810,1439],"46":[1440,810],"47":[1440,811],"48":[1440,810],"49":[1440,810],"50":[1440,810],"51":[1440,810],"52":[1440,810]};
+const AU_END=null;
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const cls=w=>/Lyra/.test(w)?" ly":/Kairo/.test(w)?"":" ot";
+const line=l=>l[0]=="r"?`<div class="n r">${esc(l[1])}</div>`:l[0]=="n"?`<div class="n">${esc(l[1])}</div>`:l[0]=="s"?`<div class="s">${esc(l[1])}</div>`:`<div class="${l[0]}${cls(l[1])}"><span>${esc(l[1])}:</span>«${esc(l[2])}»</div>`;
+const R=document.getElementById("read"),SC=document.getElementById("sc");
+let h="";
+V.forEach((v,i)=>{
+ if(!i||V[i-1][0]!=v[0])h+=`<h2 class="pg" id="pag${v[0]+1}"><small>Página ${v[0]+1}</small>${esc(P[v[0]].t)}</h2>`;
+ h+=`<article class="vn" id="v${v[1]}" data-i="${i}"><div class="vt"><b>Viñeta ${+v[1]}</b> · ${esc(v[2])}<button class="play" data-i="${i}" aria-label="Escuchar la viñeta ${+v[1]}">▶ Escuchar</button></div><figure><img src="img/v${v[1]}.webp" alt="Viñeta ${+v[1]}: ${esc(v[2])}" loading="${i<2?"eager":"lazy"}" width="${DIM[v[1]][0]}" height="${DIM[v[1]][1]}"></figure><div class="tx">${v[4].map((l,k)=>line(l).replace("<div ",`<div data-k="${k}" `)).join("")}</div></article>`;
+});
+h+=`<div class="end"><h3>Fin del Episodio 2</h3><p>Continuará en el Episodio 3: «La Voz de los Débiles»</p><p><a href="../" style="color:var(--cy)">← Volver al Episodio 1</a></p></div>`;
+R.innerHTML=h;
+SC.innerHTML=P.map((p,i)=>`<button data-p="${i+1}">Pág. ${i+1}</button>`).join("");
+SC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(mode=="motion"){go(V.findIndex(v=>v[0]==b.dataset.p-1),0)}else document.getElementById("pag"+b.dataset.p).scrollIntoView({behavior:"smooth"})});
+
+const st={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let mode="libro",cur=0,step=0,running=false,tm=0;
+
+// Reproductor: un solo audio a la vez; el nuevo corta al anterior
+const A=new Audio();A.preload="auto";
+let snd=st.get("tn-snd")!="0",tok=0,lb=null;
+function hl(el){document.querySelectorAll(".say").forEach(e=>e.classList.remove("say"));if(el)el.classList.add("say")}
+function stopA(){tok++;A.pause();A.onended=null;hl(null)}
+function play(src,el,cb,force){
+ stopA();const t=tok;
+ if(!src||(!snd&&!force)){if(cb)cb(false);return}
+ A.src=src;hl(el);
+ A.onended=()=>{if(t!=tok)return;hl(null);if(cb)cb(true)};
+ A.play().catch(()=>{if(t!=tok)return;hl(null);if(cb)cb(false)});
+}
+// Modo libro: ▶ Escuchar lee las líneas de la viñeta en orden
+function resetLb(){if(lb===null)return;const b=R.querySelector(`.play[data-i="${lb}"]`);if(b){b.classList.remove("hot");b.textContent="▶ Escuchar"}lb=null}
+function playV(i,k){
+ if(lb!==i)return;
+ if(k>=AU[i].length)return resetLb();
+ if(!AU[i][k])return playV(i,k+1);
+ play(AU[i][k],R.querySelector(`#v${V[i][1]} [data-k="${k}"]`),ok=>{if(lb!==i)return;if(ok)setTimeout(()=>playV(i,k+1),350);else resetLb()},true);
+}
+R.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const i=+b.dataset.i,was=lb;resetLb();stopA();if(was===i)return;lb=i;b.classList.add("hot");b.textContent="■ Detener";playV(i,0)});
+const MB=document.querySelectorAll(".seg button");
+function setMode(m){
+ mode=["limpio","libro","motion"].includes(m)?m:"libro";
+ MB.forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==mode));
+ if(mode=="motion"){openMo()}else{closeMo(true);R.className=mode}
+ if(location.hash.slice(1)!=mode)history.replaceState(null,"","#"+mode);
+ st.set("tn-mode",mode);
+}
+MB.forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.m)));
+addEventListener("hashchange",()=>setMode(location.hash.slice(1)));
+
+const prog=document.getElementById("prog");
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){cur=+e.target.dataset.i;st.set("tn2-pos",cur);st.set("tn2-step",0);prog.style.width=((cur+1)/V.length*100)+"%"}})},{rootMargin:"-45% 0px -45% 0px"});
+R.querySelectorAll(".vn").forEach(a=>io.observe(a));
+
+const MO=document.getElementById("mo"),MI=document.getElementById("mimg"),CAP=document.getElementById("cap"),ML=document.getElementById("mlab"),MA=document.getElementById("ma");
+function openMo(){resetLb();MO.classList.add("on");document.body.style.overflow="hidden";const ss=+st.get("tn2-step")||0;go(cur,Math.min(ss,V[cur][4].length))}
+function closeMo(keep){MO.classList.remove("on");document.body.style.overflow="";stopAuto();if(!keep)setMode(R.className||"libro");document.getElementById("v"+V[cur][1]).scrollIntoView()}
+function go(i,s){
+ if(i<0)return;
+ if(i>=V.length){CAP.innerHTML=`<div class="n">FIN DEL EPISODIO 2 — Continuará en el Episodio 3: «La Voz de los Débiles»</div>`;stopAuto();play(AU_END,CAP.firstElementChild);return}
+ const nv=i!=cur||!MI.src;cur=i;step=s;unpause();st.set("tn2-pos",cur);st.set("tn2-step",s);prog.style.width=((cur+1)/V.length*100)+"%";
+ const v=V[i];
+ if(nv||!MI.getAttribute("src")){MI.classList.remove("kb");MI.src=`img/v${v[1]}.webp`;MI.alt=`Viñeta ${+v[1]}: ${v[2]}`;void MI.offsetWidth;MI.classList.add("kb")}
+ ML.textContent=`Pág. ${v[0]+1} · Viñeta ${+v[1]} de ${V.length} · ${v[2]}`;
+ CAP.innerHTML=v[4].slice(0,s).filter(l=>l[0]!="s").slice(-2).map(line).join("");
+ if(V[i+1]){const pre=new Image();pre.src=`img/v${V[i+1][1]}.webp`}
+ // Audio de la línea que acaba de aparecer; en Auto, avanza al terminar
+ const l=s>0?v[4][s-1]:null;
+ const done=ok=>{if(!running)return;clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},ok?600:!l?1800:l[0]=="s"?1500:3800)};
+ if(l)play(AU[i][s-1],l[0]=="s"?null:CAP.lastElementChild,done);else{stopA();done(false)}
+}
+// En Motion no se muestran los sonidos escritos («s»): con sonido activado se escucha el efecto; sin sonido, ese paso se salta
+const isS=(i,s)=>!snd&&s>0&&V[i][4][s-1][0]=="s";
+function lastStep(i){let s=V[i][4].length;while(isS(i,s))s--;return s}
+function next(){const n=V[cur][4].length;let s=step+1;while(s<=n&&isS(cur,s))s++;if(s<=n)go(cur,s);else go(cur+1,0)}
+function prev(){let s=step-1;while(isS(cur,s))s--;if(step>0)go(cur,Math.max(s,0));else if(cur>0)go(cur-1,lastStep(cur-1))}
+function stopAuto(){running=false;clearTimeout(tm);stopA();unpause();MA.classList.remove("hot");MA.textContent="Auto";MA.setAttribute("aria-pressed","false");paintZ()}
+// Pausa real: congela la voz y el avance donde van; «Seguir» retoma desde ese mismo punto
+let paused=false;const MZ=document.getElementById("mz");
+function busy(){return running||(A.src&&!A.paused&&!A.ended)}
+function paintZ(){MZ.hidden=!(paused||busy());MZ.textContent=paused?"▶ Seguir":"⏸";MZ.classList.toggle("paused",paused);MZ.setAttribute("aria-label",paused?"Seguir":"Pausar")}
+function unpause(){paused=false}
+function pause(){if(paused)return;paused=true;clearTimeout(tm);A.pause();paintZ()}
+function resume(){if(!paused)return;paused=false;
+ if(A.src&&!A.ended&&A.currentTime>0&&A.onended)A.play().catch(()=>{});
+ else if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},600)}
+ paintZ()}
+MZ.addEventListener("click",()=>paused?resume():pause());
+A.addEventListener("play",paintZ);A.addEventListener("pause",()=>setTimeout(paintZ,50));A.addEventListener("ended",()=>setTimeout(paintZ,50));
+// si sales de la página o bloqueas el celular, se pausa solo
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode=="motion"&&busy())pause()});
+MA.addEventListener("click",()=>{if(running)return stopAuto();running=true;MA.classList.add("hot");MA.textContent="Auto ✓";MA.setAttribute("aria-pressed","true");paintZ();next()});
+const MS=document.getElementById("ms");
+function paintS(){MS.textContent=snd?"🔊":"🔇";MS.setAttribute("aria-label",snd?"Silenciar voces":"Activar voces");MS.setAttribute("aria-pressed",snd)}
+paintS();
+MS.addEventListener("click",()=>{snd=!snd;st.set("tn-snd",snd?"1":"0");paintS();if(!snd){stopA();if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},2500)}}else if(step>0&&cur<V.length)play(AU[cur][step-1],CAP.lastElementChild,ok=>{if(running){clearTimeout(tm);tm=setTimeout(()=>{if(running&&!paused)next()},ok?600:3800)}})});
+document.getElementById("mn").addEventListener("click",()=>{stopAuto();next()});
+document.getElementById("mp").addEventListener("click",()=>{stopAuto();prev()});
+document.getElementById("mx").addEventListener("click",()=>closeMo(false));
+// ⏮ Inicio: vuelve a la viñeta 1, sin líneas, para empezar la historia desde cero
+document.getElementById("mh").addEventListener("click",()=>{stopAuto();go(0,0)});
+document.getElementById("stage").addEventListener("click",e=>{stopAuto();(e.clientX<innerWidth*.3?prev:next)()});
+addEventListener("keydown",e=>{if(mode!="motion")return;if(["ArrowRight"," ","Enter"].includes(e.key)){e.preventDefault();stopAuto();next()}else if(e.key=="ArrowLeft"){stopAuto();prev()}else if(e.key=="Home"){stopAuto();go(0,0)}else if(e.key=="Escape")closeMo(false);else if(e.key=="p"||e.key=="P"||e.key=="k")paused?resume():busy()&&pause()});
+
+const saved=+st.get("tn2-pos");if(saved>0)cur=Math.min(saved,V.length-1);
+setMode(location.hash.slice(1)||st.get("tn-mode")||"libro");
+if(mode!="motion"&&saved>0)requestAnimationFrame(()=>document.getElementById("v"+V[cur][1]).scrollIntoView());
+}
+</script>
+</body>
+</html>

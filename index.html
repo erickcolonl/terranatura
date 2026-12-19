@@ -27,11 +27,12 @@ img{display:block;width:100%;height:auto}
 #hero div{position:relative;z-index:1;padding:24px 16px 20px;max-width:1240px;margin:0 auto;width:100%}
 #hero p{margin:0 0 6px;color:var(--cy);font-weight:600}
 #hero h1{font-size:clamp(34px,7vw,56px)}
+#hero a.epl{color:var(--am);font-weight:600;margin-left:6px}
 #hero h2{font-size:clamp(20px,3.6vw,28px);color:var(--am);margin-top:8px;font-weight:700}
 </style>
 <header id="hero">
 <img src="img/v01.webp" alt="El Gran Árbol de Terranatura">
-<div><p>Episodio 1</p><h1>Terranatura</h1><h2>El Pulso de la Savia</h2></div>
+<div><p>Episodio 1 · <a class="epl" href="ep2/">Episodio 2 →</a></p><h1>Terranatura</h1><h2>El Pulso de la Savia</h2></div>
 </header>
 
 <style>
@@ -159,7 +160,7 @@ V.forEach((v,i)=>{
  if(!i||V[i-1][0]!=v[0])h+=`<h2 class="pg" id="pag${v[0]+1}"><small>Página ${v[0]+1}</small>${esc(P[v[0]].t)}</h2>`;
  h+=`<article class="vn" id="v${v[1]}" data-i="${i}"><div class="vt"><b>Viñeta ${+v[1]}</b> · ${esc(v[2])}<button class="play" data-i="${i}" aria-label="Escuchar la viñeta ${+v[1]}">▶ Escuchar</button></div><figure><img src="img/v${v[1]}.webp" alt="Viñeta ${+v[1]}: ${esc(v[2])}" loading="${i<2?"eager":"lazy"}" width="1440" height="810"></figure><div class="tx">${v[4].map((l,k)=>line(l).replace("<div ",`<div data-k="${k}" `)).join("")}</div></article>`;
 });
-h+=`<div class="end"><h3>Fin del Episodio 1</h3><p>Continuará en el Episodio 2: «Cenizas de Cera»</p></div>`;
+h+=`<div class="end"><h3>Fin del Episodio 1</h3><p>Continuará en el Episodio 2: «Cenizas de Cera»</p><p><a href="ep2/" style="color:var(--cy);font-weight:600">▶ Leer el Episodio 2</a></p></div>`;
 R.innerHTML=h;
 SC.innerHTML=P.map((p,i)=>`<button data-p="${i+1}">Pág. ${i+1}</button>`).join("");
 SC.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(mode=="motion"){go(V.findIndex(v=>v[0]==b.dataset.p-1),0)}else document.getElementById("pag"+b.dataset.p).scrollIntoView({behavior:"smooth"})});
@@ -208,7 +209,7 @@ function openMo(){resetLb();MO.classList.add("on");document.body.style.overflow=
 function closeMo(keep){MO.classList.remove("on");document.body.style.overflow="";stopAuto();if(!keep)setMode(R.className||"libro");document.getElementById("v"+V[cur][1]).scrollIntoView()}
 function go(i,s){
  if(i<0)return;
- if(i>=V.length){CAP.innerHTML=`<div class="n">FIN DEL EPISODIO 1 — Continuará en el Episodio 2: «Cenizas de Cera»</div>`;stopAuto();play(AU_END,CAP.firstElementChild);return}
+ if(i>=V.length){CAP.innerHTML=`<div class="n">FIN DEL EPISODIO 1 — <a href="ep2/" style="color:var(--cy);pointer-events:auto">▶ Episodio 2: «Cenizas de Cera»</a></div>`;stopAuto();play(AU_END,CAP.firstElementChild);return}
  const nv=i!=cur||!MI.src;cur=i;step=s;unpause();st.set("tn-pos",cur);st.set("tn-step",s);prog.style.width=((cur+1)/V.length*100)+"%";
  const v=V[i];
  if(nv||!MI.getAttribute("src")){MI.classList.remove("kb");MI.src=`img/v${v[1]}.webp`;MI.alt=`Viñeta ${+v[1]}: ${v[2]}`;void MI.offsetWidth;MI.classList.add("kb")}
